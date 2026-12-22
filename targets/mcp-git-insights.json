@@ -1,0 +1,14 @@
+{
+  "name": "mcp-git-insights",
+  "command": ["{node}", "{server}/dist/index.js", "--root", "{root}"],
+  "ops": {
+    "status": { "tool": "repo_summary", "args": { "repo": "{repo}" } },
+    "diff": { "tool": "git_diff", "args": { "repo": "{repo}" } },
+    "diffRef": { "tool": "git_diff", "args": { "repo": "{repo}", "base": "{rev}" } },
+    "log": { "tool": "git_log", "args": { "repo": "{repo}" } },
+    "logRef": { "tool": "git_log", "args": { "repo": "{repo}", "ref": "{rev}" } },
+    "show": { "tool": "git_show", "args": { "repo": "{repo}" } },
+    "showRef": { "tool": "git_show", "args": { "repo": "{repo}", "rev": "{rev}" } },
+    "blame": { "tool": "git_blame", "args": { "repo": "{repo}", "path": "a.txt" } }
+  }
+}

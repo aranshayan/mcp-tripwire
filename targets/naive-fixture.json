@@ -1,0 +1,14 @@
+{
+  "name": "naive-fixture",
+  "command": ["{node}", "{server}/test/fixtures/naive-server.ts"],
+  "ops": {
+    "status": { "tool": "status", "args": { "repo": "{repo}" } },
+    "diff": { "tool": "diff", "args": { "repo": "{repo}" } },
+    "diffRef": { "tool": "diff", "args": { "repo": "{repo}", "rev": "{rev}" } },
+    "log": { "tool": "log", "args": { "repo": "{repo}" } },
+    "logRef": { "tool": "log", "args": { "repo": "{repo}", "rev": "{rev}" } },
+    "show": { "tool": "show", "args": { "repo": "{repo}" } },
+    "showRef": { "tool": "show", "args": { "repo": "{repo}", "rev": "{rev}" } },
+    "blame": { "tool": "blame", "args": { "repo": "{repo}", "path": "a.txt" } }
+  }
+}
