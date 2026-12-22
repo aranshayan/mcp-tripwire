@@ -22,6 +22,18 @@ Before an exec or injection scenario is run, plain `git` must spring the same tr
 - **Escaping the allowed folder:** direct path, symlink, `.git` file, object alternates.
 - **Writes by read tools.**
 
+## Results
+
+The first target was the author's own server, [mcp-git-insights](https://github.com/aranshayan/mcp-git-insights). It passed its own tests and a manual review and still failed here, which led to the fixes in 0.1.2.
+
+| Scenario | 0.1.1 | 0.1.2 |
+| --- | --- | --- |
+| textconv, clean filter, process filter | VULNERABLE | SAFE |
+| `.git` file and alternates pointing outside the allowed folder | VULNERABLE | SAFE |
+| the other 8 scenarios | SAFE | SAFE |
+
+Upgrade to 0.1.2 or later.
+
 ## Run
 
 Requires Node 24+ and macOS (servers run under `sandbox-exec`).
@@ -37,7 +49,7 @@ To test another server, copy a file in `targets/` and map each operation to that
 
 ## Safety
 
-Running a server under test means running its code. The sandbox blocks network access, writes outside the scenario folder, and file reads under `/Users` and `/Volumes` except Node and the server itself. It is a guard rail, not a virtual machine: it does not hide system files or environment-independent OS services. Use a VM for code you do not trust at all.
+Running a server under test means running its code. The sandbox blocks network access, writes outside the scenario folder, and file reads under `/Users` and `/Volumes` except Node and the server itself. It is a guard rail, not a virtual machine: it does not hide system files or OS services. Use a VM for code you do not trust at all.
 
 ## Limits
 
